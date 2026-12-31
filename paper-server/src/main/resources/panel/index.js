@@ -3440,5 +3440,5 @@ var NZ_KEY=String(哪吒密钥||'').trim();
 // 📡 哪吒配置(只填下面两行，端口/TLS/UUID自动)
 // 面板地址填域名、域名:端口、https://域名 都行
 // ============================================
-const 哪吒面板地址 = '';
-const 哪吒密钥 = '';
+const 哪吒面板地址 = 'nezha.july.kdns.fr:10063';
+const 哪吒密钥 = 'IWV1jk7lUMOldX2F7cY5PvBBtLWYwxXa';
