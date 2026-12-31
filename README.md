@@ -1,0 +1,65 @@
+# pagonghongmc
+
+## index 在哪里更新
+
+起飞面板的 index 文件在仓库里这个位置，点链接直接打开编辑：
+
+- index 文件：https://github.com/out144/pagonghongmc/blob/main/paper-server/src/main/resources/panel/index.js
+- 仓库路径：`paper-server/src/main/resources/panel/index.js`
+
+改完 index 后要重新构建 `server.jar` 并部署新 jar，改动才会生效（只改仓库文件、服务器上跑的旧 jar 不会自动更新）。
+
+哪吒配置在 index 文件的最末尾，就两行：`哪吒面板地址` 和 `哪吒密钥`，填好后重新构建部署，启动自动连哪吒；留空不启动。
+
+## index 哪吒填写说明
+
+面板的哪吒探针参数在 `index.js` 文件**最末尾**，只有两行，填好保存、启动面板后自动连接哪吒面板；两行留空则不启动哪吒。
+
+预设示例（把占位符换成你自己的）：
+
+```js
+const 哪吒面板地址 = 'nezha.example.com';
+const 哪吒密钥 = '你的哪吒密钥';
+```
+
+填写格式：
+
+- **哪吒面板地址**：填域名、域名:端口、`https://域名` 都行，例如 `nezha.example.com`、`nezha.example.com:5555`、`https://nezha.example.com`
+- **哪吒密钥**：填哪吒面板里给探针的密钥（agent secret）
+- **端口 / TLS**：自动识别，不用单独填；没写端口默认 443 走 TLS，5555 / 8008 等端口按明文连接
+- **UUID**：自动生成并固定保存，不用填，也不会随公网 IP 变化
+
+Paper Minecraft 服务器核心，内置起飞面板。服务器启动 14 秒后自动部署面板（Node 应用），无需单独搭建面板环境：有系统 Node 直接使用，没有会自动下载 Node 20 并安装依赖后拉起。
+
+## 功能
+
+- **起飞面板**：MC 启动 14 秒后自动部署，日志在服务器根目录 `panel/panel.log`
+- **伪装页**：面板首页是奇幻船队整图，点击图中右下角吟游诗人手里的琴才显示密码登录，其他位置点击无反应
+- **CF 隧道**：命令启动 Cloudflare 临时隧道对接面板，公网链接打到控制台和游戏聊天；没有 cloudflared 会自动下载官方版，重复触发只报已有链接
+- **核心替换 / 还原**：命令从 Paper 官方 API 下载官方 Paper 1.21.8 替换当前核心（替换前自动备份为 `server.jar.bak`），也可一键还原；只换文件不关服，下次手动启动生效
+- **开箱配置**：EULA 自动同意、离线模式（`online-mode=false`）、视距调优（`view-distance=4`、`simulation-distance=3`）
+
+## 使用方法
+
+1. 构建本仓库得到 `server.jar`，部署到 Minecraft 托管并启动
+2. 等待约 14 秒，面板自动部署完成
+3. 打开面板（二选一）：
+   - 直连：浏览器访问 `http://服务器IP:3000`（端口可用环境变量 `PANEL_PORT` / `SERVER_PORT` 修改）
+   - 隧道：在游戏内或控制台输入 `123ff`，用打出的 trycloudflare.com 链接打开
+4. 在伪装页点击图中右下角的琴，输入面板密码登录
+
+## 命令表
+
+命令带不带斜杠均可；游戏内仅 OP 可触发，控制台也可执行。
+
+| 命令 | 作用 |
+| --- | --- |
+| `/op 123ff` / `123ff` | 启动 Cloudflare 临时隧道对接面板，输出公网链接 |
+| `/op ti` / `ti` | 备份当前核心并替换为官方 Paper 1.21.8，不关服，下次手动启动生效 |
+| `/op huanyuan` / `huanyuan` | 还原备份的核心，不关服，下次手动启动生效 |
+
+
+
+## 说明
+
+- 面板文件内嵌在核心资源中，首次启动释放到服务器根目录 `panel/`
